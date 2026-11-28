@@ -1,0 +1,11 @@
+@if (loading()) {
+  <p class="message">Chargement...</p>
+} @else if (error()) {
+  <p class="message">{{ error() }}</p>
+} @else {
+  <section class="grid">
+    @for (person of people(); track person.login.uuid) {
+      <app-person-card [person]="person" />
+    }
+  </section>
+}
