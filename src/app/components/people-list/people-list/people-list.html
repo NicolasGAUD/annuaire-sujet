@@ -3,6 +3,9 @@
 } @else if (error()) {
   <p class="message">{{ error() }}</p>
 } @else {
+  <div>
+    <app-filter-bar></app-filter-bar>
+  </div>
   <section class="grid">
     @for (person of people(); track person.login.uuid) {
       <app-person-card [person]="person" />

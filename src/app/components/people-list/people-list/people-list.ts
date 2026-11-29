@@ -1,9 +1,10 @@
 import {Component, inject} from '@angular/core';
 import {PersonCard} from '../../person-card/person-card/person-card';
 import {PeopleService} from '../../../services/people-service.service';
+import {FilterBar} from '../../filter-bar/filter-bar';
 
 @Component({
-  imports: [PersonCard],
+  imports: [PersonCard, FilterBar],
   selector: 'app-people-list',
   styleUrl: './people-list.css',
   templateUrl: './people-list.html',
