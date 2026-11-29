@@ -1,5 +1,6 @@
 import {Component, inject} from '@angular/core';
 import {PeopleService} from '../services/people-service.service';
+import {FavoritesService} from '../services/favorites-service';
 
 @Component({
   selector: 'app-header',
@@ -8,5 +9,6 @@ import {PeopleService} from '../services/people-service.service';
 })
 export class Header {
   service = inject(PeopleService);
+  readonly favorites = inject(FavoritesService);
   count = this.service.count;
 }

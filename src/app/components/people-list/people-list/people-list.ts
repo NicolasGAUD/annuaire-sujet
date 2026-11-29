@@ -1,6 +1,7 @@
 import {Component, inject} from '@angular/core';
 import {PersonCard} from '../../person-card/person-card/person-card';
 import {PeopleService} from '../../../services/people-service.service';
+import {FavoritesService} from '../../../services/favorites-service';
 import {FilterBar} from '../../filter-bar/filter-bar';
 
 @Component({
@@ -10,10 +11,10 @@ import {FilterBar} from '../../filter-bar/filter-bar';
   templateUrl: './people-list.html',
 })
 export class PeopleList {
-  peopleService = inject(PeopleService);
-  // people= this.peopleService.people;
-  people = this.peopleService.visiblePeople;
-  loading = this.peopleService.loading;
-  error = this.peopleService.error;
+  private readonly peopleService = inject(PeopleService);
+  readonly favorites = inject(FavoritesService);
 
+  readonly visiblePeople = this.peopleService.visiblePeople;
+  readonly loading = this.peopleService.loading;
+  readonly error = this.peopleService.error;
 }

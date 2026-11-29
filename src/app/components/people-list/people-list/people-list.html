@@ -1,14 +1,19 @@
 @if (loading()) {
-  <p class="message">Chargement...</p>
-} @else if (error()) {
-  <p class="message">{{ error() }}</p>
+  <p class="message">Chargement de l'annuaire…</p>
+} @else if (error(); as message) {
+  <p class="message error">{{ message }}</p>
 } @else {
-  <div>
-    <app-filter-bar></app-filter-bar>
-  </div>
+  <app-filter-bar />
+
   <section class="grid">
-    @for (person of people(); track person.login.uuid) {
-      <app-person-card [person]="person" />
+    @for (person of visiblePeople(); track person.login.uuid) {
+      <app-person-card
+        [person]="person"
+        [favorite]="favorites.isFavorite(person.login.uuid)"
+        (toggleFavorite)="favorites.toggle($event.login.uuid)"
+      />
+    } @empty {
+      <p>Aucune personne ne correspond à ta recherche.</p>
     }
   </section>
 }
