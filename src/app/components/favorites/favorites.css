@@ -1,0 +1,15 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 34px;
+}
+
+.message {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #6b7280;
+  padding: 48px 16px;
+}

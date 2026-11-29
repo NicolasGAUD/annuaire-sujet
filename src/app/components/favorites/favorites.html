@@ -1,0 +1,17 @@
+@if (loading()) {
+  <p class="message">Chargement des favoris…</p>
+} @else if (error(); as message) {
+  <p class="message error">{{ message }}</p>
+} @else {
+  <section class="grid">
+    @for (person of favoritePeople(); track person.login.uuid) {
+      <app-person-card
+        [person]="person"
+        [favorite]="true"
+        (toggleFavorite)="favorites.toggle($event.login.uuid)"
+      />
+    } @empty {
+      <p class="message">Aucun favori pour l'instant. Clique sur ☆ dans l'annuaire pour en ajouter.</p>
+    }
+  </section>
+}
