@@ -11,7 +11,9 @@ import {FilterBar} from '../../filter-bar/filter-bar';
 })
 export class PeopleList {
   peopleService = inject(PeopleService);
-  people= this.peopleService.people;
+  // people= this.peopleService.people;
+  people = this.peopleService.visiblePeople;
   loading = this.peopleService.loading;
   error = this.peopleService.error;
+
 }

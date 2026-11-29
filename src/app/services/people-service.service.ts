@@ -13,6 +13,7 @@ export class PeopleService {
   readonly count = computed(() => this.people().length);
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
+  readonly search = signal('');
 
   constructor() {
     this.getAll();
@@ -30,4 +31,11 @@ export class PeopleService {
       this.loading.set(false);
     }
   }
+
+  readonly visiblePeople = computed(() => {
+    const search = this.search().trim().toLowerCase();
+    return this.people().filter((p) =>
+      `${p.name.first} ${p.name.last}`.toLowerCase().includes(search),
+    );
+  });
 }
